@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desorden - La plata</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="https://images.icon-icons.com/1632/PNG/512/62853candle_109320.png" type="image/png">
+</head>
+
+<body>
+    <div id="contenedor">
+        <img src="portada.jpg">
+
+        <div class="listaCanciones">
+
+            <div class="header">
+                <span>La plata</span>
+                <span>Desorden</span>
+            </div>
+            <ol>
+                <li><span class="numeros">1.</span> <button id="fracaso" data-audio="audio/fracaso.mp3">Fracaso</button>
+                </li>
+                <li><span class="numeros">2.</span> <button id="incendio"
+                        data-audio="audio/incendio.mp3">Incendio</button></li>
+                <li><span class="numeros">3.</span> <button id="miedo" data-audio="audio/miedo.mp3">Miedo</button></li>
+                <li><span class="numeros">4.</span> <button id="me-voy" data-audio="audio/me-voy.mp3">Me voy</button>
+                </li>
+                <li><span class="numeros">5.</span> <button id="tu-cama" data-audio="audio/tu-cama.mp3">Tu cama</button>
+                </li>
+                <li><span class="numeros">6.</span> <button id="la-luz" data-audio="audio/la-luz.mp3">La luz</button>
+                </li>
+                <li><span class="numeros">7.</span> <button id="espejismo"
+                        data-audio="audio/espejismo.mp3">Espejismo</button></li>
+                <li><span class="numeros">8.</span> <button id="un-atasco" data-audio="audio/un-atasco.mp3">Un
+                        Atasco</button></li>
+                <li><span class="numeros">9.</span> <button id="esta-ciudad" data-audio="audio/esta-ciudad.mp3">Esta
+                        ciudad</button></li>
+                <li><span class="numeros">10.</span> <button id="me-miras-desde-lejos"
+                        data-audio="audio/me-miras-desde-lejos.mp3">Me miras desde lejos</button></li>
+            </ol>
+        </div>
+    </div>
+    <script>
+        let audioActual = null;
+        let botonActual = null;
+
+        document.querySelectorAll("button").forEach(button => {
+            button.addEventListener("click", function () {
+                if (audioActual) {
+                    audioActual.pause();
+                }
+
+                document.querySelectorAll("button").forEach(boton => {
+                    boton.classList.remove("activo");
+                });
+
+                button.classList.add("activo");
+                botonActual = button;
+                audioActual = new Audio(button.dataset.audio);
+
+                audioActual.addEventListener("ended", function () {
+                    botonActual.classList.remove("activo");
+                });
+
+                audioActual.volume = 0.14;
+                audioActual.play();
+
+            });
+        });
+    </script>
+</body>
+
+</html>
