@@ -1,6 +1,6 @@
 body {
-    margin: 0%;
-    padding: 0%;
+    margin: 0;
+    padding: 0;
     color: white;
     font-size: 25px;
     background-image: url("fondoPortada.jpg");
@@ -9,29 +9,36 @@ body {
     box-sizing: border-box;
 }
 
-img {
-    width: 600px;
-    height: 600px;
-    display: flex;
-    padding-right: 5%;
-}
-
 #contenedor {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
     margin: 1%;
     padding: 1%;
-    padding-top: 10%;
-    justify-content: center;
+    padding-top: clamp(20px, 8vh, 100px);
+}
+
+img {
+    flex: 0 1 600px;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
 }
 
 .listaCanciones {
-    min-width: 500px;
+    flex: 1 1 500px;
+    min-width: 0;
+    max-width: 600px;
 }
 
 .header {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 90px;
+    margin-bottom: clamp(30px, 6vh, 90px);
     font-size: 30px;
     font-weight: 300;
     letter-spacing: .5px;
@@ -49,7 +56,7 @@ img {
 }
 
 .numeros {
-    font-weight: 48px;
+    min-width: 48px;
     text-align: right;
 }
 
@@ -61,6 +68,7 @@ button {
     font: inherit;
     color: inherit;
     cursor: pointer;
+    text-align: left;
 }
 
 button:hover {
@@ -71,4 +79,28 @@ button:hover {
 button.activo {
     font-size: 25px;
     color: red;
+}
+
+@media (max-width: 600px) {
+    body {
+        font-size: 18px;
+    }
+
+    .header {
+        font-size: 22px;
+    }
+
+    .listaCanciones li {
+        font-size: 20px;
+        gap: 12px;
+    }
+
+    .numeros {
+        min-width: 32px;
+    }
+
+    button:hover,
+    button.activo {
+        font-size: 20px;
+    }
 }
